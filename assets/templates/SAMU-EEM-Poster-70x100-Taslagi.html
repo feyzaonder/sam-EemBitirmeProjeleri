@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>SAMÜ EEM — 70×100 cm Sergi Posteri Yerleşim Taslağı</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f8fafc; margin: 1.5rem; color: #0f172a; }
+    .poster {
+      width: 700px;
+      height: 1000px;
+      margin: 0 auto;
+      background: #fff;
+      border: 2px solid #1d4ed8;
+      padding: 20px; /* 2 cm kenar boşluğu temsili */
+      box-sizing: border-box;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 130px 110px 1fr 1fr 90px;
+      gap: 14px;
+    }
+    .box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; }
+    .full { grid-column: 1 / -1; }
+    .header { background: #1e3a8a; color: #fff; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+    .header h1 { margin: 0 0 6px; font-size: 22px; }
+    .box h2 { margin: 0 0 6px; font-size: 14px; color: #1e3a8a; text-transform: uppercase; }
+    .box p { margin: 0; font-size: 12px; line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <div class="box full header">
+      <h1>[PROJE BAŞLIĞI — 48–80 PT BOLD]</h1>
+      <div>Öğrenci Adı Soyadı • Danışman: Unvan Adı Soyadı</div>
+      <small>Samsun Üniversitesi • Elektrik-Elektronik Mühendisliği Bölümü</small>
+    </div>
+    <div class="box full">
+      <h2>1. Özet (Abstract)</h2>
+      <p>Projenin amacı, yöntemi ve temel başarımı kısa ve vurucu şekilde özetlenir.</p>
+    </div>
+    <div class="box">
+      <h2>2. Giriş</h2>
+      <p>Problem tanımı, projenin gerekliliği ve hedeflenen teknik gereksinimler.</p>
+    </div>
+    <div class="box">
+      <h2>3. Materyal ve Yöntem</h2>
+      <p>Blok diyagram, devre şeması, kullanılan mikrodenetleyici/sensörler ve yazılım akışı.</p>
+    </div>
+    <div class="box">
+      <h2>4. Bulgular ve Tartışma</h2>
+      <p>Osiloskop ölçümleri, test grafikleri, doğruluk/verimlilik tabloları ve prototip fotoğrafı.</p>
+    </div>
+    <div class="box">
+      <h2>5. Sonuç ve Öneriler</h2>
+      <p>Elde edilen kazanımlar, maliyet özeti ve gelecek çalışma önerileri.</p>
+    </div>
+    <div class="box full">
+      <h2>6. Kaynakça</h2>
+      <p>[1] Temel kaynaklar IEEE formatında listelenir. (Baskı ölçüsü: 70 cm × 100 cm dikey, kenar boşluğu en az 2 cm.)</p>
+    </div>
+  </div>
+</body>
+</html>
