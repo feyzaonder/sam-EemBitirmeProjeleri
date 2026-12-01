@@ -1,0 +1,674 @@
+/* ==========================================================================
+   SAMÜ EEM Bitirme Projeleri Portalı — Ana Stil ve Tasarım Sistemi (İleri CSS)
+   Geliştirici: Feyzagül Önder
+   ========================================================================== */
+
+:root {
+  /* Renk Paleti — Aydınlık Tema (Ciddi Mühendislik + Samimi Enerji) */
+  --color-navy-950: #0b1222;
+  --color-navy-900: #0f172a;
+  --color-navy-800: #1e293b;
+  --color-primary: #1d4ed8;
+  --color-primary-hover: #1e40af;
+  --color-primary-soft: rgba(29, 78, 216, 0.1);
+
+  --color-accent: #f59e0b;        /* Elektrik-Elektronik devre/enerji sarısı */
+  --color-accent-dark: #d97706;
+  --color-accent-soft: rgba(245, 158, 11, 0.14);
+
+  --color-cyan: #0891b2;          /* Osiloskop / sinyal vurgusu */
+  --color-danger: #e11d48;        /* "İstemediğimiz söylemler" vurgusu */
+  --color-danger-soft: rgba(225, 29, 72, 0.1);
+  --color-success: #059669;       /* "İstediğimiz yaklaşım" vurgusu */
+  --color-success-soft: rgba(5, 150, 105, 0.1);
+
+  /* Yüzey & Metin Değişkenleri */
+  --bg-body: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f1f5f9;
+  --bg-navbar: rgba(248, 250, 252, 0.82);
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --border-color: rgba(15, 23, 42, 0.1);
+  --grid-dot-color: rgba(29, 78, 216, 0.1);
+
+  /* Gölgeler & Köşe Yuvarlaklıkları */
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 24px 48px rgba(15, 23, 42, 0.12);
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+
+  /* Tipografi */
+  --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Geçişler */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 200ms var(--ease-smooth);
+  --transition-base: 320ms var(--ease-smooth);
+}
+
+/* Karanlık Tema (Dark Mode — Mühendislik Laboratuvarı Havası) */
+[data-theme="dark"] {
+  --color-primary: #60a5fa;
+  --color-primary-hover: #3b82f6;
+  --color-primary-soft: rgba(96, 165, 250, 0.14);
+
+  --bg-body: #0b1120;
+  --bg-surface: #111827;
+  --bg-surface-alt: #1e293b;
+  --bg-navbar: rgba(11, 17, 32, 0.84);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: rgba(148, 163, 184, 0.16);
+  --grid-dot-color: rgba(96, 165, 250, 0.12);
+
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.6);
+}
+
+/* ==========================================================================
+   Temel Ayarlar & Akışkan Tipografi
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  line-height: 1.65;
+  overflow-x: hidden;
+  transition: background-color var(--transition-base), color var(--transition-base);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.display-fluid {
+  font-size: clamp(2rem, 4.2vw, 3.35rem);
+  line-height: 1.14;
+}
+
+.heading-fluid {
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  line-height: 1.22;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+.text-muted-custom {
+  color: var(--text-muted);
+}
+
+/* İnce Devre Kartı (PCB) Nokta Desenli Arka Plan */
+.bg-circuit-pattern {
+  background-image: radial-gradient(var(--grid-dot-color) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+}
+
+/* ==========================================================================
+   Okuma İlerleme Çubuğu (Scroll Progress Bar)
+   ========================================================================== */
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-cyan), var(--color-accent));
+  z-index: 1080;
+  transition: width 80ms linear;
+}
+
+/* ==========================================================================
+   Glassmorphism Navbar
+   ========================================================================== */
+
+.eem-navbar {
+  background-color: var(--bg-navbar);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-color);
+  padding-block: 0.75rem;
+  transition: box-shadow var(--transition-base), background-color var(--transition-base);
+}
+
+.eem-navbar.is-scrolled {
+  box-shadow: var(--shadow-sm);
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-cyan));
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.28);
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.15;
+  color: var(--text-main);
+}
+
+.brand-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.eem-navbar .nav-link {
+  position: relative;
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.eem-navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.25rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-base);
+  border-radius: 999px;
+}
+
+.eem-navbar .nav-link:hover,
+.eem-navbar .nav-link.active {
+  color: var(--text-main);
+}
+
+.eem-navbar .nav-link:hover::after,
+.eem-navbar .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* Tema Değiştirme Butonu */
+.theme-toggle-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.theme-toggle-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.navbar-toggler {
+  border-color: var(--border-color);
+  color: var(--text-main);
+}
+
+[data-theme="dark"] .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* ==========================================================================
+   Ortak Bileşenler (Kartlar, Rozetler, Butonlar)
+   ========================================================================== */
+
+.eem-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.eem-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(29, 78, 216, 0.3);
+}
+
+.eem-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  border: 1px solid rgba(29, 78, 216, 0.18);
+}
+
+.eem-badge--accent {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent-dark);
+  border-color: rgba(245, 158, 11, 0.25);
+}
+
+[data-theme="dark"] .eem-badge--accent {
+  color: #fbbf24;
+}
+
+.btn-eem-primary {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+  color: #ffffff;
+  border: none;
+  font-weight: 600;
+  padding: 0.72rem 1.4rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.24);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+}
+
+.btn-eem-primary:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(29, 78, 216, 0.34);
+  filter: brightness(1.04);
+}
+
+.btn-eem-outline {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  font-weight: 600;
+  padding: 0.72rem 1.4rem;
+  border-radius: 0.75rem;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.btn-eem-outline:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+/* Sayfa Başlığı (İç Sayfalar İçin Ortak Hero) */
+.page-header {
+  padding-block: clamp(3rem, 6vw, 4.75rem);
+  border-bottom: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.eem-footer {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-color);
+  padding-block: 3rem 1.75rem;
+  margin-top: auto;
+}
+
+.footer-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: color var(--transition-fast), padding-left var(--transition-fast);
+}
+
+.footer-link:hover {
+  color: var(--color-primary);
+  padding-left: 4px;
+}
+
+/* Erişilebilirlik — Klavye Odak Halkası */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Sayfaya Özel İleri CSS Bileşenleri (Hero, Karşılaştırma, Timeline, Poster)
+   ========================================================================== */
+
+/* Hero Mühendislik Kontrol Paneli Kartı */
+.engineering-panel {
+  background: linear-gradient(160deg, var(--bg-surface) 0%, var(--bg-surface-alt) 100%);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  position: relative;
+}
+
+.engineering-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+}
+
+.terminal-dots {
+  display: inline-flex;
+  gap: 0.4rem;
+}
+
+.terminal-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.terminal-dots span:nth-child(1) { background-color: #ef4444; }
+.terminal-dots span:nth-child(2) { background-color: #f59e0b; }
+.terminal-dots span:nth-child(3) { background-color: #10b981; }
+
+/* Saf CSS Sinyal / Osiloskop Çubukları */
+.signal-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 36px;
+}
+
+.signal-bars span {
+  flex: 1;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--color-cyan), var(--color-primary));
+  animation: signal-wave 1.8s ease-in-out infinite;
+}
+
+.signal-bars span:nth-child(1) { height: 42%; animation-delay: 0s; }
+.signal-bars span:nth-child(2) { height: 78%; animation-delay: 0.15s; }
+.signal-bars span:nth-child(3) { height: 55%; animation-delay: 0.3s; }
+.signal-bars span:nth-child(4) { height: 95%; animation-delay: 0.45s; }
+.signal-bars span:nth-child(5) { height: 64%; animation-delay: 0.6s; }
+.signal-bars span:nth-child(6) { height: 85%; animation-delay: 0.75s; }
+.signal-bars span:nth-child(7) { height: 48%; animation-delay: 0.9s; }
+.signal-bars span:nth-child(8) { height: 72%; animation-delay: 1.05s; }
+
+@keyframes signal-wave {
+  0%, 100% { transform: scaleY(0.65); opacity: 0.75; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* Ne İstemiyoruz vs. Ne İstiyoruz Kartları */
+.compare-card {
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.compare-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+
+.compare-card--danger::before {
+  background: linear-gradient(90deg, var(--color-danger), #fb7185);
+}
+
+.compare-card--success::before {
+  background: linear-gradient(90deg, var(--color-success), #34d399);
+}
+
+.compare-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* İnteraktif Bahane Çevirici Butonları */
+.excuse-chip {
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface-alt);
+  color: var(--text-main);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.excuse-chip:hover,
+.excuse-chip.is-active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Süreç Zaman Çizelgesi (CSS Timeline — kurallar.html) */
+.eem-timeline {
+  position: relative;
+  padding-left: 2.25rem;
+}
+
+.eem-timeline::before {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: linear-gradient(180deg, var(--color-primary), var(--color-cyan), var(--color-accent));
+}
+
+.timeline-step {
+  position: relative;
+  margin-bottom: 1.75rem;
+}
+
+.timeline-step:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-step__dot {
+  position: absolute;
+  left: -2.25rem;
+  top: 0.35rem;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  border: 3px solid var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* İnteraktif Kontrol Listesi (kurallar.html) */
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.checklist-item:hover {
+  border-color: var(--color-primary);
+}
+
+.checklist-item.is-checked {
+  background-color: var(--color-success-soft);
+  border-color: rgba(5, 150, 105, 0.35);
+}
+
+.checklist-item.is-checked .checklist-text {
+  text-decoration: line-through;
+  opacity: 0.78;
+}
+
+/* 70x100 cm Poster Yerleşim Şeması (CSS Grid — sablonlar.html) */
+.poster-blueprint {
+  aspect-ratio: 7 / 10;
+  max-width: 440px;
+  margin-inline: auto;
+  background-color: var(--bg-surface);
+  border: 2px dashed var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: auto auto 1fr 1fr auto;
+  gap: 0.6rem;
+  box-shadow: var(--shadow-md);
+}
+
+.poster-zone {
+  background-color: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+  border-radius: 0.45rem;
+  padding: 0.65rem;
+  font-size: 0.78rem;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.poster-zone:hover {
+  transform: scale(1.02);
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+}
+
+.poster-zone--full {
+  grid-column: 1 / -1;
+}
+
+.poster-zone__title {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.72rem;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+
+/* Form ve Akordeon Tema Uyumu */
+.form-control,
+.form-select {
+  background-color: var(--bg-surface);
+  border-color: var(--border-color);
+  color: var(--text-main);
+  border-radius: 0.7rem;
+  padding: 0.7rem 0.95rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 0.2rem var(--color-primary-soft);
+}
+
+.form-control::placeholder {
+  color: var(--text-muted);
+  opacity: 0.75;
+}
+
+.accordion-item {
+  background-color: var(--bg-surface);
+  border-color: var(--border-color);
+  color: var(--text-main);
+}
+
+.accordion-button {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  box-shadow: none;
+}
+
+[data-theme="dark"] .accordion-button::after {
+  filter: invert(1);
+}
+
+.modal-content {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.modal-header,
+.modal-footer {
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .btn-close {
+  filter: invert(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-bars span {
+    animation: none;
+  }
+}
