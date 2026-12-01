@@ -1,0 +1,14 @@
+# İşletim Sistemi Dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editör / IDE Ayarları
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Log ve Geçici Dosyalar
+*.log
+*.tmp
