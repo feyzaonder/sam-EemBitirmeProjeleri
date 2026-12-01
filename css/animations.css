@@ -202,8 +202,12 @@
   opacity: 0.14;
 }
 
+[data-theme="dark"] .circuit-pulse {
+  filter: drop-shadow(0 0 5px rgba(255, 122, 104, 0.45));
+}
+
 [data-theme="dark"] .circuit-trace-base {
-  opacity: 0.18;
+  opacity: 0.16;
 }
 
 /* Devre Yollarında Akan Elektrik Darbeleri (stroke-dashoffset) */

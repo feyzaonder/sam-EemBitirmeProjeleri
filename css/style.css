@@ -51,24 +51,29 @@
   --transition-base: 320ms var(--ease-smooth);
 }
 
-/* Karanlık Tema (Dark Mode — Mühendislik Laboratuvarı Havası) */
+/* Karanlık Tema (Dark Mode — Kömür Siyahı + Mercan/Turuncu Editorial Konsept) */
 [data-theme="dark"] {
-  --color-primary: #60a5fa;
-  --color-primary-hover: #3b82f6;
-  --color-primary-soft: rgba(96, 165, 250, 0.14);
+  --color-primary: #ff7a68;
+  --color-primary-hover: #ff624c;
+  --color-primary-soft: rgba(255, 122, 104, 0.14);
 
-  --bg-body: #0b1120;
-  --bg-surface: #111827;
-  --bg-surface-alt: #1e293b;
-  --bg-navbar: rgba(11, 17, 32, 0.84);
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --border-color: rgba(148, 163, 184, 0.16);
-  --grid-dot-color: rgba(96, 165, 250, 0.12);
+  --color-accent: #fb923c;
+  --color-accent-dark: #f97316;
+  --color-accent-soft: rgba(251, 146, 60, 0.15);
+  --color-cyan: #ff9c8e;
 
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.6);
+  --bg-body: #09090b;
+  --bg-surface: #121216;
+  --bg-surface-alt: #1a1a21;
+  --bg-navbar: rgba(9, 9, 11, 0.86);
+  --text-main: #ffffff;
+  --text-muted: #a1a1aa;
+  --border-color: rgba(255, 255, 255, 0.11);
+  --grid-dot-color: rgba(255, 122, 104, 0.13);
+
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 26px 60px rgba(0, 0, 0, 0.7);
 }
 
 /* ==========================================================================
@@ -674,5 +679,199 @@ h1, h2, h3, h4, h5, h6 {
 @media (prefers-reduced-motion: reduce) {
   .signal-bars span {
     animation: none;
+  }
+}
+
+/* ==========================================================================
+   Hibrit Editorial Dokunuşlar (Koyu-Mercan Kontrast + Kaydırılmış Numaralı Bloklar)
+   ========================================================================== */
+
+.display-fluid {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* Karanlık temada mercan butonlar üzerinde yüksek kontrastlı koyu yazı */
+[data-theme="dark"] .btn-eem-primary,
+[data-theme="dark"] .btn-eem-primary:hover {
+  color: #09090b;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(255, 122, 104, 0.28);
+}
+
+[data-theme="dark"] .brand-mark {
+  background: linear-gradient(135deg, #ff7a68, #fb923c);
+  color: #09090b;
+  box-shadow: 0 6px 18px rgba(255, 122, 104, 0.32);
+}
+
+[data-theme="dark"] .eem-badge {
+  border-color: rgba(255, 122, 104, 0.3);
+}
+
+[data-theme="dark"] .excuse-chip.is-active,
+[data-theme="dark"] .excuse-chip:hover {
+  color: #09090b;
+}
+
+/* Köşe Geometrik Kare Çizim Detayı (Pure CSS) */
+.geo-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.geo-section::before,
+.geo-section::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid var(--border-color);
+  opacity: 0.7;
+}
+
+.geo-section::before {
+  width: 110px;
+  height: 110px;
+  top: 2rem;
+  right: 2.5rem;
+}
+
+.geo-section::after {
+  width: 110px;
+  height: 110px;
+  top: 3.4rem;
+  right: 3.9rem;
+  border-color: var(--color-primary-soft);
+}
+
+/* Kaydırılmış (Staggered) Numaralı Editorial Şerit Blokları */
+.agenda-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+@media (min-width: 992px) {
+  .agenda-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem 2.5rem;
+  }
+}
+
+.agenda-ribbon {
+  --ribbon-offset: 0px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--color-primary);
+  color: var(--text-main);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+@media (min-width: 992px) {
+  .agenda-ribbon {
+    margin-left: var(--ribbon-offset);
+  }
+}
+
+.agenda-ribbon:hover {
+  transform: translateX(8px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary);
+  color: var(--text-main);
+}
+
+.agenda-ribbon__num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.86rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.35rem;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.agenda-ribbon__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.agenda-ribbon__desc {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+.agenda-ribbon__arrow {
+  margin-left: auto;
+  color: var(--color-primary);
+  transition: transform var(--transition-fast);
+}
+
+.agenda-ribbon:hover .agenda-ribbon__arrow {
+  transform: translateX(4px);
+}
+
+/* Karanlık Temada İkonik Mercan/Somon Blok Görünümü */
+[data-theme="dark"] .agenda-ribbon {
+  background-color: #ff7a68;
+  border-color: #ff7a68;
+  border-left-color: #ffffff;
+  color: #09090b;
+  box-shadow: 0 10px 26px rgba(255, 122, 104, 0.16);
+}
+
+[data-theme="dark"] .agenda-ribbon:hover {
+  background-color: #ff8c7c;
+  border-color: #ffffff;
+  color: #09090b;
+  box-shadow: 0 14px 32px rgba(255, 122, 104, 0.28);
+}
+
+[data-theme="dark"] .agenda-ribbon__num {
+  background-color: rgba(9, 9, 11, 0.14);
+  color: #09090b;
+}
+
+[data-theme="dark"] .agenda-ribbon__desc {
+  color: rgba(9, 9, 11, 0.78);
+}
+
+[data-theme="dark"] .agenda-ribbon__arrow {
+  color: #09090b;
+}
+
+/* Kurallar Sayfası — Numaralı Editorial Şerit Başlıklar */
+.step-ribbon-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.32rem 0.8rem;
+  border-radius: 0.35rem;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.6rem;
+}
+
+[data-theme="dark"] .step-ribbon-header {
+  background-color: #ff7a68;
+  color: #09090b;
+}
+
+@media (min-width: 992px) {
+  .timeline-step:nth-child(even) .eem-card {
+    margin-left: 1.15rem;
   }
 }
