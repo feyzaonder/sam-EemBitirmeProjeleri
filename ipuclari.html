@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Samsun Üniversitesi EEM bitirme projesi fikir alanları, jüri tüyoları ve sıkça sorulan sorular.">
+  <title>Fikirler &amp; SSS | SAMÜ EEM Bitirme Projeleri</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg eem-navbar" aria-label="Ana gezinme">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="index.html">
+          <span class="brand-mark" aria-hidden="true"><i class="bi bi-cpu-fill"></i></span>
+          <span class="d-flex flex-column">
+            <span class="brand-title">SAMÜ EEM</span>
+            <span class="brand-subtitle">BİTİRME PROJELERİ</span>
+          </span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 order-lg-3">
+          <button id="themeToggle" class="theme-toggle-btn" type="button" aria-label="Karanlık temaya geç" title="Temayı Değiştir">
+            <i class="bi bi-moon-stars-fill"></i>
+          </button>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+            aria-controls="mainNav" aria-expanded="false" aria-label="Menüyü aç">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse order-lg-2 mt-3 mt-lg-0" id="mainNav">
+          <ul class="navbar-nav mx-auto gap-1">
+            <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+            <li class="nav-item"><a class="nav-link" href="kurallar.html">Kurallar &amp; Süreç</a></li>
+            <li class="nav-item"><a class="nav-link" href="sablonlar.html">Şablonlar</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="ipuclari.html">Fikirler &amp; SSS</a></li>
+            <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Sayfa Başlığı -->
+    <section class="page-header bg-circuit-pattern">
+      <div class="container">
+        <span class="eem-badge mb-3"><i class="bi bi-lightbulb-fill"></i> Ekstra Fikirler &amp; Jüri Tüyoları</span>
+        <h1 class="display-fluid mb-3">Proje Fikirleri, İpuçları ve SSS</h1>
+        <p class="lead text-muted-custom mb-0" style="max-width: 760px;">
+          "Ne yapsam?" sorusundan jüri karşısındaki son 5 dakikaya kadar işini kolaylaştıracak fikir alanları,
+          altın kurallar ve sıkça sorulan sorular.
+        </p>
+      </div>
+    </section>
+
+    <!-- 1. JS FİLTRELİ PROJE FİKİR ALANLARI -->
+    <section class="py-5">
+      <div class="container py-lg-2">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+          <div>
+            <span class="eem-badge eem-badge--accent mb-2">İlham Panosu</span>
+            <h2 class="heading-fluid mb-0">Örnek Bitirme Projesi Alanları</h2>
+          </div>
+
+          <!-- Kategori Filtre Butonları (JS) -->
+          <div class="d-flex flex-wrap gap-2" id="ideaFilterButtons" role="group" aria-label="Proje kategorisi filtresi">
+            <button type="button" class="excuse-chip is-active" data-filter="all">Tümü</button>
+            <button type="button" class="excuse-chip" data-filter="gomulu">Gömülü &amp; IoT</button>
+            <button type="button" class="excuse-chip" data-filter="guc">Güç &amp; Enerji</button>
+            <button type="button" class="excuse-chip" data-filter="sinyal">Sinyal &amp; YZ</button>
+            <button type="button" class="excuse-chip" data-filter="kontrol">Kontrol &amp; Otomasyon</button>
+          </div>
+        </div>
+
+        <div class="row g-4 reveal" id="ideaGrid">
+          <div class="col-md-6 col-lg-4 idea-item" data-category="gomulu">
+            <div class="eem-card p-4 h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="eem-badge">Gömülü &amp; IoT</span>
+                <span class="small font-mono-code text-muted-custom">STM32 / ESP32</span>
+              </div>
+              <h3 class="h5 mb-2">Akıllı Tarım İçin Düşük Güçlü Sensör Ağı</h3>
+              <p class="small text-muted-custom flex-grow-1">
+                Toprak nemi, sıcaklık ve ışık verilerini LoRa üzerinden toplayıp güneş paneliyle beslenen düğüm tasarımı.
+              </p>
+              <div class="small font-mono-code text-primary">Odak: Güç tüketimi + PCB tasarımı</div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 idea-item" data-category="guc">
+            <div class="eem-card p-4 h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="eem-badge eem-badge--accent">Güç &amp; Enerji</span>
+                <span class="small font-mono-code text-muted-custom">MPPT / DC-DC</span>
+              </div>
+              <h3 class="h5 mb-2">Güneş Paneli İçin MPPT Şarj Kontrol Devresi</h3>
+              <p class="small text-muted-custom flex-grow-1">
+                Değişken ışınım altında maksimum güç noktasını izleyen buck/boost dönüştürücü tasarımı ve verimlilik ölçümü.
+              </p>
+              <div class="small font-mono-code text-primary">Odak: LTSpice + Osiloskop doğrulama</div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 idea-item" data-category="sinyal">
+            <div class="eem-card p-4 h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="eem-badge">Sinyal &amp; YZ</span>
+                <span class="small font-mono-code text-muted-custom">Python / DSP</span>
+              </div>
+              <h3 class="h5 mb-2">Biyomedikal EKG/EMG Sinyal Filtreleme</h3>
+              <p class="small text-muted-custom flex-grow-1">
+                50 Hz şebeke gürültüsünü bastıran donanımsal + dijital filtreleme hattı ve gerçek zamanlı anomali tespiti.
+              </p>
+              <div class="small font-mono-code text-primary">Odak: SNR analizi + Gerçek zaman</div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 idea-item" data-category="kontrol">
+            <div class="eem-card p-4 h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="eem-badge">Kontrol &amp; Otomasyon</span>
+                <span class="small font-mono-code text-muted-custom">PID / Motor</span>
+              </div>
+              <h3 class="h5 mb-2">Kapalı Çevrim BLDC Motor Hız Kontrolü</h3>
+              <p class="small text-muted-custom flex-grow-1">
+                Enkoder geri beslemeli PID kontrolcü ile farklı yük senaryolarında kararlı hız kontrolü ve adım yanıtı grafikleri.
+              </p>
+              <div class="small font-mono-code text-primary">Odak: Kararlılık + Aşma analizi</div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 idea-item" data-category="gomulu">
+            <div class="eem-card p-4 h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="eem-badge">Gömülü &amp; IoT</span>
+                <span class="small font-mono-code text-muted-custom">BLE / Web</span>
+              </div>
+              <h3 class="h5 mb-2">Laboratuvar Güvenlik &amp; Gaz İzleme Ünitesi</h3>
+              <p class="small text-muted-custom flex-grow-1">
+                Sensör kalibrasyonu yapılmış, sesli/ışıklı uyarılı ve web arayüzünden anlık log tutan akıllı güvenlik modülü.
+              </p>
+              <div class="small font-mono-code text-primary">Odak: Kalibrasyon + Güvenilirlik</div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 idea-item" data-category="sinyal">
+            <div class="eem-card p-4 h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="eem-badge">Sinyal &amp; YZ</span>
+                <span class="small font-mono-code text-muted-custom">FPGA / Kamera</span>
+              </div>
+              <h3 class="h5 mb-2">Üretim Hattında Görüntüyle PCB Hata Tespiti</h3>
+              <p class="small text-muted-custom flex-grow-1">
+                Lehim eksikliği veya bileşen kaymasını görüntü işleme algoritmalarıyla sınıflandıran kalite kontrol prototipi.
+              </p>
+              <div class="small font-mono-code text-primary">Odak: Doğruluk + Hız ölçümü</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. JÜRİ ÖNÜNDE ALTIN KURALLAR -->
+    <section class="py-5 bg-circuit-pattern border-top border-bottom" style="border-color: var(--border-color) !important;">
+      <div class="container">
+        <div class="row g-4 reveal">
+          <div class="col-lg-6">
+            <div class="eem-card p-4 h-100">
+              <h3 class="h5 mb-3" style="color: var(--color-success);">
+                <i class="bi bi-hand-thumbs-up-fill me-2"></i>Jüri Önünde Puan Kazandıran Hareketler
+              </h3>
+              <ul class="small d-flex flex-column gap-2 mb-0">
+                <li><strong>Rakamlarla konuş:</strong> "Hızlı çalışıyor" yerine "12 ms gecikme ve %94 verimlilikle çalışıyor" de.</li>
+                <li><strong>Tasarım tercihini savun:</strong> Neden Arduino değil STM32? Neden o sensör? Maliyet/performans tablosu göster.</li>
+                <li><strong>Kısıtları dürüstçe paylaş:</strong> Kendi sisteminin sınırını bilmek olgun bir mühendislik göstergesidir.</li>
+                <li><strong>Zamanı yönet:</strong> 10 dakikalık sunumun 7 dakikasını girişe harcayıp kendi yaptığın kısmı geçiştirme.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="eem-card p-4 h-100">
+              <h3 class="h5 mb-3" style="color: var(--color-danger);">
+                <i class="bi bi-hand-thumbs-down-fill me-2"></i>Jürinin Gözünde Puan Kaybettiren Hatalar
+              </h3>
+              <ul class="small d-flex flex-column gap-2 mb-0">
+                <li><strong>Slaytı birebir okumak:</strong> Ekrana uzun paragraflar koyup arkanı dönerek metin okuma.</li>
+                <li><strong>"Bunu grup arkadaşım yaptı" demek:</strong> Takım çalışmasında bile tüm sistemin genel mantığını bilmelisin.</li>
+                <li><strong>Demo için B planı olmaması:</strong> Wi-Fi çekmezse veya kablo gevşerse göstereceğin yedek videon mutlaka olsun.</li>
+                <li><strong>Ölçümsüz iddia:</strong> Grafik veya deney verisi olmadan "sistemimiz çok verimli" demek ikna edici değildir.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ARAMA DESTEKLİ SIKÇA SORULAN SORULAR (JS + Bootstrap Accordion) -->
+    <section class="py-5">
+      <div class="container py-lg-2">
+        <div class="row justify-content-center">
+          <div class="col-lg-9 reveal">
+            <div class="text-center mb-4">
+              <span class="eem-badge mb-2">SSS</span>
+              <h2 class="heading-fluid mb-3">Sıkça Sorulan Sorular</h2>
+              <div class="input-group mx-auto" style="max-width: 480px;">
+                <span class="input-group-text" style="background: var(--bg-surface); border-color: var(--border-color); color: var(--text-muted);">
+                  <i class="bi bi-search"></i>
+                </span>
+                <input id="faqSearchInput" type="search" class="form-control" placeholder="Soru ara... (örn: poster, grup, video, şablon)" aria-label="Sıkça sorulan sorularda ara">
+              </div>
+            </div>
+
+            <div class="accordion" id="faqAccordion">
+              <div class="accordion-item faq-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                    Bitirme projesi mutlaka donanım içermeli mi, tamamen yazılım/simülasyon olabilir mi?
+                  </button>
+                </h3>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body small text-muted-custom">
+                    Danışman hocanın onayıyla sinyal işleme, yapay zekâ, güç sistemleri simülasyonu veya gömülü yazılım ağırlıklı projeler yapılabilir. Önemli olan elektrik-elektronik mühendisliği problemini gerçek verilerle ve ölçülebilir metriklerle çözmektir.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item faq-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                    Sunum günü devrem aniden bozulursa ne yapmalıyım?
+                  </button>
+                </h3>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body small text-muted-custom">
+                    İşte tam bu yüzden sunumdan 1–2 gün önce çalışır halinin net, kesintisiz bir test videosunu çekip yedeklemeni istiyoruz. Ayrıca arızanın neden kaynaklandığını (besleme, lehim, sensör vb.) teknik olarak analiz edebilmen çok değerlidir.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item faq-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                    Sergi posterinin ölçüsü ve zorunlu bölümleri nelerdir?
+                  </button>
+                </h3>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body small text-muted-custom">
+                    Fakülte standartlarına göre poster <strong>70 cm genişlik × 100 cm yükseklik</strong> (dikey), en az <strong>2 cm kenar boşluğu</strong> ve 48–80 pt bold ana başlık formatında hazırlanmalıdır. Detaylı yerleşim şeması için <a href="sablonlar.html">Şablonlar</a> sayfasına bakabilirsin.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item faq-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                    Grup projesi yaparken iş bölümü nasıl gösterilmeli?
+                  </button>
+                </h3>
+                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body small text-muted-custom">
+                    Her ekip üyesinin üstlendiği donanım/yazılım/dokümantasyon sorumlulukları raporda açıkça belirtilmeli; ancak jüri sunumunda her üye projenin genel mimarisine ve temel çalışma prensibine hakim olmalıdır.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item faq-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                    Bitirme projesi raporunu yazmaya ne zaman başlamalıyım?
+                  </button>
+                </h3>
+                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body small text-muted-custom">
+                    Son haftaya bırakmak en büyük hatadır. Literatür ve tasarım bölümlerini dönem ortasında şablon üzerine yazmaya başlayıp, deneysel bulguları ölçüm yaptıkça eklemen hem stresini azaltır hem de rapor kalitesini yükseltir.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p id="faqEmptyState" class="text-center small text-muted-custom mt-3 d-none">
+              Aradığın kelimeyle eşleşen bir soru bulunamadı. İstersen <a href="iletisim.html">İletişim</a> sayfasından sorabilirsin.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="eem-footer">
+    <div class="container">
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-muted-custom">
+        <span>&copy; <span id="currentYear"></span> SAMÜ EEM Bitirme Projeleri Portalı.</span>
+        <span class="font-mono-code">Bootstrap 5 (MIT) • Start Bootstrap Referanslı</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
