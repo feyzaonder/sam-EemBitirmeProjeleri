@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Samsun Üniversitesi Elektrik-Elektronik Mühendisliği Bölümü Bitirme Projeleri Rehber ve Tanıtım Portalı.">
+  <title>Ana Sayfa | SAMÜ EEM Bitirme Projeleri</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 & Bootstrap Icons (MIT) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Proje Stil Dosyaları -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <!-- Okuma İlerleme Çubuğu -->
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Ortak Üst Menü (Navbar) -->
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg eem-navbar" aria-label="Ana gezinme">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <i class="bi bi-cpu-fill"></i>
+          </span>
+          <span class="d-flex flex-column">
+            <span class="brand-title">SAMÜ EEM</span>
+            <span class="brand-subtitle">BİTİRME PROJELERİ</span>
+          </span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 order-lg-3">
+          <button id="themeToggle" class="theme-toggle-btn" type="button" aria-label="Karanlık temaya geç" title="Temayı Değiştir">
+            <i class="bi bi-moon-stars-fill"></i>
+          </button>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+            aria-controls="mainNav" aria-expanded="false" aria-label="Menüyü aç">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse order-lg-2 mt-3 mt-lg-0" id="mainNav">
+          <ul class="navbar-nav mx-auto gap-1">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Ana Sayfa</a></li>
+            <li class="nav-item"><a class="nav-link" href="kurallar.html">Kurallar &amp; Süreç</a></li>
+            <li class="nav-item"><a class="nav-link" href="sablonlar.html">Şablonlar</a></li>
+            <li class="nav-item"><a class="nav-link" href="ipuclari.html">Fikirler &amp; SSS</a></li>
+            <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. HERO ALANI (Start Bootstrap Modern Business & Bootstrap 5 Heroes yapısından uyarlandı) -->
+    <section class="page-header bg-circuit-pattern">
+      <div class="container py-lg-3">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <span class="eem-badge mb-3">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Samsun Üniversitesi • Elektrik-Elektronik Mühendisliği
+            </span>
+            <h1 class="display-fluid mb-3">
+              Bitirme Projeni <span style="color: var(--color-primary);">"Çalışıyordu Hocam"</span> Demeden Teslim Et.
+            </h1>
+            <p class="lead text-muted-custom mb-4">
+              Soğuk yönetmelik metinleri arasında kaybolmadan; bitirme projesinde <strong>neyi istediğimizi</strong>,
+              <strong>neyi kesinlikle istemediğimizi</strong>, resmi yazım/poster şablonlarını ve doğru mühendislik
+              yaklaşımını tek bir samimi ama ciddi rehberde topladık.
+            </p>
+            <div class="d-flex flex-wrap gap-3 mb-4">
+              <a href="kurallar.html" class="btn btn-eem-primary">
+                <i class="bi bi-list-check me-2"></i>Kurallar &amp; Süreç
+              </a>
+              <a href="sablonlar.html" class="btn btn-eem-outline">
+                <i class="bi bi-file-earmark-arrow-down me-2"></i>Yazım &amp; Poster Şablonları
+              </a>
+            </div>
+            <div class="d-flex flex-wrap gap-4 small text-muted-custom font-mono-code">
+              <span><i class="bi bi-check-circle-fill text-success me-1"></i>Resmi Standartlar</span>
+              <span><i class="bi bi-check-circle-fill text-success me-1"></i>70×100 Poster Rehberi</span>
+              <span><i class="bi bi-check-circle-fill text-success me-1"></i>Jüriye Hazırlık</span>
+            </div>
+          </div>
+
+          <!-- Sağ Mühendislik Kontrol Paneli Görseli -->
+          <div class="col-lg-5">
+            <div class="engineering-panel reveal">
+              <div class="engineering-panel__header">
+                <div class="terminal-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="font-mono-code small text-muted-custom">eem-bitirme-monitor.log</span>
+              </div>
+              <div class="p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="small font-mono-code text-muted-custom">SİSTEM SAĞLIĞI</span>
+                  <span class="badge rounded-pill text-bg-success font-mono-code">JÜRİYE HAZIR</span>
+                </div>
+
+                <div class="signal-bars mb-4" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span>
+                </div>
+
+                <ul class="list-unstyled d-flex flex-column gap-2 small mb-0 font-mono-code">
+                  <li class="d-flex justify-content-between p-2 rounded" style="background: var(--bg-surface);">
+                    <span><i class="bi bi-cpu text-primary me-2"></i>Prototip Testi</span>
+                    <span class="text-success fw-semibold">DOĞRULANDI</span>
+                  </li>
+                  <li class="d-flex justify-content-between p-2 rounded" style="background: var(--bg-surface);">
+                    <span><i class="bi bi-camera-video text-primary me-2"></i>Yedek Demo Videosu</span>
+                    <span class="text-success fw-semibold">KAYDEDİLDİ</span>
+                  </li>
+                  <li class="d-flex justify-content-between p-2 rounded" style="background: var(--bg-surface);">
+                    <span><i class="bi bi-file-earmark-text text-primary me-2"></i>Rapor &amp; 70×100 Poster</span>
+                    <span class="text-success fw-semibold">STANDARTA UYGUN</span>
+                  </li>
+                  <li class="d-flex justify-content-between p-2 rounded" style="background: var(--color-danger-soft);">
+                    <span style="color: var(--color-danger);"><i class="bi bi-exclamation-triangle me-2"></i>"Az Önce Çalışıyordu"</span>
+                    <span style="color: var(--color-danger);" class="fw-semibold">ENGELLENDİ</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ÇİFT YÖNLÜ SÜREKLİ AKAN SLOGAN BANDI (İleri CSS Marquee) -->
+    <section class="py-5 border-bottom" style="border-color: var(--border-color) !important; background-color: var(--bg-surface);">
+      <div class="container mb-3">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2">
+          <div>
+            <span class="eem-badge eem-badge--accent mb-2">
+              <i class="bi bi-broadcast"></i> Jüri Odası Radar Bandı
+            </span>
+            <h2 class="heading-fluid mb-0">Duymak İstemediklerimiz &amp; Görmek İstediklerimiz</h2>
+          </div>
+          <p class="small text-muted-custom mb-0">
+            <i class="bi bi-mouse me-1"></i>Okumak için imleci şeridin üzerine getirerek akışı durdurabilirsin.
+          </p>
+        </div>
+      </div>
+
+      <!-- Üst Şerit: İstemediğimiz Söylemler (Sola Akar) -->
+      <div class="marquee-section" aria-label="İstemediğimiz öğrenci söylemleri">
+        <div class="marquee-track marquee-track--left">
+          <!-- Set 1 -->
+          <span class="marquee-pill marquee-pill--danger"><i class="bi bi-x-circle-fill"></i> "Çalışıyordu ama şimdi çalışmıyor hocam..."</span>
+          <span class="marquee-pill marquee-pill--danger"><i class="bi bi-x-circle-fill"></i> "Hocam yaptık ama bozuldu..."</span>
+          <span class="marquee-pill marquee-pill--danger"><i class="bi bi-x-circle-fill"></i> "Dün gece evde sorunsuz çalışıyordu!"</span>
+          <span class="marquee-pill marquee-pill--danger"><i class="bi bi-x-circle-fill"></i> "Kablo yolda temassızlık yaptı herhalde..."</span>
+          <span class="marquee-pill marquee-pill--danger"><i class="bi bi-x-circle-fill"></i> "Hocam sadece LED yanmıyor ama mantık doğru."</span>
+          <span class="marquee-pill marquee-pill--danger"><i class="bi bi-x-circle-fill"></i> "Son kodu diğer bilgisayarda unutmuşum..."</span>
+          <span class="marquee-pill marquee-pill--danger"><i class="bi bi-x-circle-fill"></i> "Raporu bu akşam toparlayıp atacağım hocam."</span>
+          <!-- Set 2 (Kesintisiz sonsuz döngü için kopya) -->
+          <span class="marquee-pill marquee-pill--danger" aria-hidden="true"><i class="bi bi-x-circle-fill"></i> "Çalışıyordu ama şimdi çalışmıyor hocam..."</span>
+          <span class="marquee-pill marquee-pill--danger" aria-hidden="true"><i class="bi bi-x-circle-fill"></i> "Hocam yaptık ama bozuldu..."</span>
+          <span class="marquee-pill marquee-pill--danger" aria-hidden="true"><i class="bi bi-x-circle-fill"></i> "Dün gece evde sorunsuz çalışıyordu!"</span>
+          <span class="marquee-pill marquee-pill--danger" aria-hidden="true"><i class="bi bi-x-circle-fill"></i> "Kablo yolda temassızlık yaptı herhalde..."</span>
+          <span class="marquee-pill marquee-pill--danger" aria-hidden="true"><i class="bi bi-x-circle-fill"></i> "Hocam sadece LED yanmıyor ama mantık doğru."</span>
+          <span class="marquee-pill marquee-pill--danger" aria-hidden="true"><i class="bi bi-x-circle-fill"></i> "Son kodu diğer bilgisayarda unutmuşum..."</span>
+          <span class="marquee-pill marquee-pill--danger" aria-hidden="true"><i class="bi bi-x-circle-fill"></i> "Raporu bu akşam toparlayıp atacağım hocam."</span>
+        </div>
+      </div>
+
+      <!-- Alt Şerit: Görmek İstediklerimiz (Sağa Akar) -->
+      <div class="marquee-section" aria-label="Görmek istediğimiz mühendislik yaklaşımları">
+        <div class="marquee-track marquee-track--right">
+          <!-- Set 1 -->
+          <span class="marquee-pill marquee-pill--success"><i class="bi bi-check-circle-fill"></i> "Ölçümleri osiloskop verisiyle doğruladık."</span>
+          <span class="marquee-pill marquee-pill--success"><i class="bi bi-check-circle-fill"></i> "Yedek devremiz ve demo videomuz hazır."</span>
+          <span class="marquee-pill marquee-pill--success"><i class="bi bi-check-circle-fill"></i> "Sorunu erken fark edip alternatif çözüm ürettik."</span>
+          <span class="marquee-pill marquee-pill--success"><i class="bi bi-check-circle-fill"></i> "Rapor ve poster fakülte şablonuna uygun."</span>
+          <span class="marquee-pill marquee-pill--success"><i class="bi bi-check-circle-fill"></i> "Haftalık danışman geri bildirimlerini işledik."</span>
+          <span class="marquee-pill marquee-pill--success"><i class="bi bi-check-circle-fill"></i> "Kısıtları, maliyeti ve test sonuçlarını raporladık."</span>
+          <!-- Set 2 -->
+          <span class="marquee-pill marquee-pill--success" aria-hidden="true"><i class="bi bi-check-circle-fill"></i> "Ölçümleri osiloskop verisiyle doğruladık."</span>
+          <span class="marquee-pill marquee-pill--success" aria-hidden="true"><i class="bi bi-check-circle-fill"></i> "Yedek devremiz ve demo videomuz hazır."</span>
+          <span class="marquee-pill marquee-pill--success" aria-hidden="true"><i class="bi bi-check-circle-fill"></i> "Sorunu erken fark edip alternatif çözüm ürettik."</span>
+          <span class="marquee-pill marquee-pill--success" aria-hidden="true"><i class="bi bi-check-circle-fill"></i> "Rapor ve poster fakülte şablonuna uygun."</span>
+          <span class="marquee-pill marquee-pill--success" aria-hidden="true"><i class="bi bi-check-circle-fill"></i> "Haftalık danışman geri bildirimlerini işledik."</span>
+          <span class="marquee-pill marquee-pill--success" aria-hidden="true"><i class="bi bi-check-circle-fill"></i> "Kısıtları, maliyeti ve test sonuçlarını raporladık."</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. NE İSTEMİYORUZ vs. NE İSTİYORUZ KARŞILAŞTIRMASI -->
+    <section class="py-5">
+      <div class="container py-lg-3">
+        <div class="text-center mx-auto mb-5" style="max-width: 720px;">
+          <span class="eem-badge mb-2">Yaklaşım Rehberi</span>
+          <h2 class="heading-fluid mb-3">Ne İstemiyoruz? Ne İstiyoruz?</h2>
+          <p class="text-muted-custom mb-0">
+            Hocalar yüz yüze görüşmelerde bazen nezaketen "Peki, anladım" diyebilir; ancak bir mühendis adayından
+            beklenen gerçek standartlar aşağıda açıkça yer alıyor.
+          </p>
+        </div>
+
+        <div class="row g-4 reveal">
+          <div class="col-lg-6">
+            <div class="compare-card compare-card--danger">
+              <div class="d-flex align-items-center gap-3 mb-4">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-3"
+                  style="width: 48px; height: 48px; background: var(--color-danger-soft); color: var(--color-danger); font-size: 1.4rem;">
+                  <i class="bi bi-shield-x"></i>
+                </span>
+                <div>
+                  <h3 class="h4 mb-0">Neyi İstemiyoruz?</h3>
+                  <span class="small text-muted-custom font-mono-code">KAÇINILMASI GEREKEN TUTUMLAR</span>
+                </div>
+              </div>
+              <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+                <li class="d-flex gap-2">
+                  <i class="bi bi-dash-circle-fill mt-1" style="color: var(--color-danger);"></i>
+                  <span><strong>Son gece montajı:</strong> Sunum sabahı breadboard üstünde dağılan, test edilmemiş devreler.</span>
+                </li>
+                <li class="d-flex gap-2">
+                  <i class="bi bi-dash-circle-fill mt-1" style="color: var(--color-danger);"></i>
+                  <span><strong>Kanıtsız bahaneler:</strong> "Çalışıyordu ama şimdi çalışmıyor", "yaptık ama bozuldu" gibi doğrulanamayan söylemler.</span>
+                </li>
+                <li class="d-flex gap-2">
+                  <i class="bi bi-dash-circle-fill mt-1" style="color: var(--color-danger);"></i>
+                  <span><strong>Kopyala-yapıştır rapor:</strong> Kaynaksız, şablona uymayan, ölçüm grafiği içermeyen yüzeysel metinler.</span>
+                </li>
+                <li class="d-flex gap-2">
+                  <i class="bi bi-dash-circle-fill mt-1" style="color: var(--color-danger);"></i>
+                  <span><strong>Dönem sonu sürprizi:</strong> Haftalarca danışmana uğramayıp teslim haftası proje göstermek.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="compare-card compare-card--success">
+              <div class="d-flex align-items-center gap-3 mb-4">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-3"
+                  style="width: 48px; height: 48px; background: var(--color-success-soft); color: var(--color-success); font-size: 1.4rem;">
+                  <i class="bi bi-shield-check"></i>
+                </span>
+                <div>
+                  <h3 class="h4 mb-0">Neyi İstiyoruz?</h3>
+                  <span class="small text-muted-custom font-mono-code">MÜHENDİSLİK YAKLAŞIMI</span>
+                </div>
+              </div>
+              <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+                <li class="d-flex gap-2">
+                  <i class="bi bi-check-circle-fill mt-1" style="color: var(--color-success);"></i>
+                  <span><strong>Ölçülebilir doğrulama:</strong> Simülasyon ile gerçek deney sonuçlarını karşılaştıran net veriler ve grafikler.</span>
+                </li>
+                <li class="d-flex gap-2">
+                  <i class="bi bi-check-circle-fill mt-1" style="color: var(--color-success);"></i>
+                  <span><strong>B Planı disiplini:</strong> Çalışır sistemin önceden kaydedilmiş test videosu, yedek sigorta/kablo ve güvenli kutulama.</span>
+                </li>
+                <li class="d-flex gap-2">
+                  <i class="bi bi-check-circle-fill mt-1" style="color: var(--color-success);"></i>
+                  <span><strong>Şeffaf sorun analizi:</strong> Bir yer beklendiği gibi çalışmadıysa nedenini bilimsel olarak açıklayabilmek.</span>
+                </li>
+                <li class="d-flex gap-2">
+                  <i class="bi bi-check-circle-fill mt-1" style="color: var(--color-success);"></i>
+                  <span><strong>Düzenli iletişim ve dokümantasyon:</strong> Standartlara uygun rapor, anlaşılır 70×100 poster ve düzenli danışman takibi.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- İnteraktif Bahane Çevirici (JS Bileşeni) -->
+        <div class="eem-card p-4 p-lg-5 mt-5 reveal">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-5">
+              <span class="eem-badge eem-badge--accent mb-2"><i class="bi bi-translate"></i> İnteraktif Araç</span>
+              <h3 class="h4 mb-2">Bahane → Mühendis Dili Çeviricisi</h3>
+              <p class="small text-muted-custom mb-3">
+                Aşağıdaki klasik öğrenci cümlelerinden birine tıkla; jüri karşısında bunun yerine nasıl bir hazırlık
+                beklendiğini gör.
+              </p>
+              <div class="d-flex flex-wrap gap-2" id="excuseButtons">
+                <button type="button" class="excuse-chip is-active" data-excuse="0">"Çalışıyordu ama şimdi çalışmıyor"</button>
+                <button type="button" class="excuse-chip" data-excuse="1">"Yaptık ama bozuldu"</button>
+                <button type="button" class="excuse-chip" data-excuse="2">"Kablo çıkmış herhalde"</button>
+                <button type="button" class="excuse-chip" data-excuse="3">"Raporu gece bitireceğim"</button>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="p-4 rounded-4" style="background-color: var(--bg-surface-alt); border: 1px solid var(--border-color);">
+                <div class="small font-mono-code mb-1" style="color: var(--color-danger);">
+                  <i class="bi bi-chat-left-quote me-1"></i> ÖĞRENCİ SÖYLEMİ
+                </div>
+                <p id="excuseQuote" class="fw-semibold mb-3">"Çalışıyordu ama şimdi çalışmıyor hocam..."</p>
+
+                <div class="small font-mono-code mb-1" style="color: var(--color-success);">
+                  <i class="bi bi-patch-check me-1"></i> BEKLENEN MÜHENDİS YAKLAŞIMI
+                </div>
+                <p id="excuseAnswer" class="text-muted-custom mb-0">
+                  Sunumdan en az 24 saat önce sistemi kararlı testten geçirip kısa bir çalışma videosu kaydettik. Anlık bir donanım arızasında bile ölçüm logları ve yedek bağlantı şemasıyla sistemi 2 dakikada ayağa kaldırabiliyoruz.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DİĞER SAYFALARA HIZLI ERİŞİM (4 Kart Grid) -->
+    <section class="py-5 bg-circuit-pattern border-top" style="border-color: var(--border-color) !important;">
+      <div class="container py-lg-2">
+        <div class="text-center mb-5">
+          <span class="eem-badge mb-2">Portal Haritası</span>
+          <h2 class="heading-fluid mb-2">İhtiyacın Olan Her Şey Adım Adım</h2>
+        </div>
+
+        <div class="row g-4 reveal">
+          <div class="col-md-6 col-lg-3">
+            <a href="kurallar.html" class="text-decoration-none d-block h-100">
+              <div class="eem-card p-4 h-100 d-flex flex-column">
+                <span class="brand-mark mb-3"><i class="bi bi-list-check"></i></span>
+                <h3 class="h5 mb-2">Kurallar &amp; Süreç</h3>
+                <p class="small text-muted-custom mb-3 flex-grow-1">
+                  Dönem içi aşamalar, kırmızı çizgiler ve interaktif "Sunuma Hazır mısın?" kontrol listesi.
+                </p>
+                <span class="small fw-semibold" style="color: var(--color-primary);">
+                  Sayfaya Git <i class="bi bi-arrow-right ms-1"></i>
+                </span>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <a href="sablonlar.html" class="text-decoration-none d-block h-100">
+              <div class="eem-card p-4 h-100 d-flex flex-column">
+                <span class="brand-mark mb-3" style="background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));">
+                  <i class="bi bi-file-earmark-richtext"></i>
+                </span>
+                <h3 class="h5 mb-2">Şablonlar Merkezi</h3>
+                <p class="small text-muted-custom mb-3 flex-grow-1">
+                  Bitirme projesi yazım standartları ve 70×100 cm poster yerleşim şeması + indirilebilir taslaklar.
+                </p>
+                <span class="small fw-semibold" style="color: var(--color-primary);">
+                  Şablonları Gör <i class="bi bi-arrow-right ms-1"></i>
+                </span>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <a href="ipuclari.html" class="text-decoration-none d-block h-100">
+              <div class="eem-card p-4 h-100 d-flex flex-column">
+                <span class="brand-mark mb-3" style="background: linear-gradient(135deg, var(--color-success), #10b981);">
+                  <i class="bi bi-lightbulb-fill"></i>
+                </span>
+                <h3 class="h5 mb-2">Fikirler &amp; SSS</h3>
+                <p class="small text-muted-custom mb-3 flex-grow-1">
+                  Alanlara göre filtrelenebilir proje fikirleri, jüri ipuçları ve aranabilir sık sorulan sorular.
+                </p>
+                <span class="small fw-semibold" style="color: var(--color-primary);">
+                  Keşfet <i class="bi bi-arrow-right ms-1"></i>
+                </span>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <a href="iletisim.html" class="text-decoration-none d-block h-100">
+              <div class="eem-card p-4 h-100 d-flex flex-column">
+                <span class="brand-mark mb-3" style="background: linear-gradient(135deg, var(--color-cyan), var(--color-primary));">
+                  <i class="bi bi-envelope-paper-fill"></i>
+                </span>
+                <h3 class="h5 mb-2">İletişim</h3>
+                <p class="small text-muted-custom mb-3 flex-grow-1">
+                  Bölüm koordinasyonu, danışman görüşme notları ve doğrulamalı soru/öneri formu.
+                </p>
+                <span class="small fw-semibold" style="color: var(--color-primary);">
+                  İletişime Geç <i class="bi bi-arrow-right ms-1"></i>
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Ortak Alt Bilgi (Footer) -->
+  <footer class="eem-footer">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-5">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="brand-mark" aria-hidden="true">
+              <i class="bi bi-cpu-fill"></i>
+            </span>
+            <div class="d-flex flex-column">
+              <span class="brand-title">SAMÜ EEM Bitirme Projeleri</span>
+              <span class="brand-subtitle">ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ</span>
+            </div>
+          </div>
+          <p class="text-muted-custom small mb-0">
+            Elektrik-Elektronik Mühendisliği öğrencileri için resmi kuralları, yazım/poster şablonlarını
+            ve doğru mühendislik yaklaşımını bir araya getiren bitirme projesi rehberi.
+          </p>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h6 class="text-uppercase small font-mono-code text-muted-custom mb-3">Hızlı Erişim</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+            <li><a class="footer-link" href="index.html">Ana Sayfa</a></li>
+            <li><a class="footer-link" href="kurallar.html">Kurallar &amp; Süreç</a></li>
+            <li><a class="footer-link" href="sablonlar.html">Şablonlar</a></li>
+            <li><a class="footer-link" href="ipuclari.html">Fikirler &amp; SSS</a></li>
+            <li><a class="footer-link" href="iletisim.html">İletişim</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-4">
+          <h6 class="text-uppercase small font-mono-code text-muted-custom mb-3">Proje Bilgisi</h6>
+          <p class="text-muted-custom small mb-1">
+            <i class="bi bi-mortarboard me-2"></i>Samsun Üniversitesi — EEM Bölümü
+          </p>
+          <p class="text-muted-custom small mb-1">
+            <i class="bi bi-envelope me-2"></i>metin.yazgi@samsun.edu.tr <span class="opacity-75">(Taslak)</span>
+          </p>
+          <p class="text-muted-custom small mb-0">
+            <i class="bi bi-code-slash me-2"></i>Geliştirici: Feyzagül Önder
+          </p>
+        </div>
+      </div>
+
+      <hr class="my-4" style="border-color: var(--border-color);">
+
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-muted-custom">
+        <span>&copy; <span id="currentYear"></span> SAMÜ EEM Bitirme Projeleri Portalı.</span>
+        <span class="font-mono-code">Bootstrap 5 (MIT) • Start Bootstrap Referanslı</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap Bundle & Ana JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
