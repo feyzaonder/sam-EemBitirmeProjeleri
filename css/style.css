@@ -99,6 +99,8 @@ body {
 
 main {
   flex: 1 0 auto;
+  position: relative;
+  z-index: 1;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -350,6 +352,8 @@ h1, h2, h3, h4, h5, h6 {
   border-top: 1px solid var(--border-color);
   padding-block: 3rem 1.75rem;
   margin-top: auto;
+  position: relative;
+  z-index: 1;
 }
 
 .footer-link {

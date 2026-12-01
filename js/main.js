@@ -3,6 +3,7 @@
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
+  initCircuitBackground();
   initThemeToggle();
   initScrollEffects();
   initRevealObserver();
@@ -13,6 +14,63 @@ document.addEventListener("DOMContentLoaded", () => {
   initFaqSearch();
   initContactForm();
 });
+
+/**
+ * 0. Nezih Elektrik-Elektronik Arka Plan Animasyonu (Tüm Sayfalarda Ortak)
+ *    PCB devre izleri, akan akım darbeleri ve ince osiloskop sinüs dalgası
+ */
+function initCircuitBackground() {
+  if (document.querySelector(".eem-bg-scene")) return;
+
+  const bgScene = document.createElement("div");
+  bgScene.className = "eem-bg-scene";
+  bgScene.setAttribute("aria-hidden", "true");
+  bgScene.innerHTML = `
+    <div class="eem-bg-orb eem-bg-orb--primary"></div>
+    <div class="eem-bg-orb eem-bg-orb--accent"></div>
+    <svg class="eem-circuit-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- Sol Kenar PCB Devre Yolları -->
+      <path class="circuit-trace-base" d="M -20 150 H 120 L 170 200 H 270 L 310 240 V 350" />
+      <path class="circuit-pulse" d="M -20 150 H 120 L 170 200 H 270 L 310 240 V 350" />
+
+      <path class="circuit-trace-base" d="M -20 520 H 95 L 145 470 H 225 L 265 510 V 660 L 315 710 H 410" />
+      <path class="circuit-pulse circuit-pulse--amber" d="M -20 520 H 95 L 145 470 H 225 L 265 510 V 660 L 315 710 H 410" />
+
+      <path class="circuit-trace-base" d="M 60 920 V 790 L 110 740 H 190" />
+
+      <!-- Sağ Kenar PCB Devre Yolları -->
+      <path class="circuit-trace-base" d="M 1460 190 H 1310 L 1260 240 H 1165 L 1120 285 V 410" />
+      <path class="circuit-pulse circuit-pulse--slow" d="M 1460 190 H 1310 L 1260 240 H 1165 L 1120 285 V 410" />
+
+      <path class="circuit-trace-base" d="M 1460 610 H 1340 L 1285 555 H 1190 L 1145 600 V 740 L 1090 795 H 990" />
+      <path class="circuit-pulse" d="M 1460 610 H 1340 L 1285 555 H 1190 L 1145 600 V 740 L 1090 795 H 990" />
+
+      <path class="circuit-trace-base" d="M 1370 -20 V 95 L 1320 145 H 1235" />
+      <path class="circuit-pulse circuit-pulse--amber" d="M 1370 -20 V 95 L 1320 145 H 1235" />
+
+      <!-- Alt Kısımda İnce Osiloskop Sinüs Dalgası -->
+      <path class="circuit-sine" d="M -40 820 Q 50 770 140 820 T 320 820 T 500 820 T 680 820 T 860 820 T 1040 820 T 1220 820 T 1400 820 T 1540 820" />
+
+      <!-- Devre Lehim Pedleri (Via / Düğüm Noktaları) -->
+      <circle class="circuit-node" cx="120" cy="150" r="4" />
+      <circle class="circuit-node" cx="270" cy="200" r="4" />
+      <circle class="circuit-node--glow" cx="310" cy="350" r="4.5" />
+
+      <circle class="circuit-node" cx="225" cy="470" r="4" />
+      <circle class="circuit-node--glow circuit-node--glow-delay" cx="410" cy="710" r="4.5" />
+      <circle class="circuit-node" cx="190" cy="740" r="4" />
+
+      <circle class="circuit-node" cx="1310" cy="190" r="4" />
+      <circle class="circuit-node--glow circuit-node--glow-delay" cx="1120" cy="410" r="4.5" />
+
+      <circle class="circuit-node" cx="1190" cy="555" r="4" />
+      <circle class="circuit-node--glow" cx="990" cy="795" r="4.5" />
+      <circle class="circuit-node" cx="1235" cy="145" r="4" />
+    </svg>
+  `;
+
+  document.body.prepend(bgScene);
+}
 
 /**
  * 1. Aydınlık / Karanlık Tema Yönetimi (localStorage destekli)
